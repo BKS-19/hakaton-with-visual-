@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.tns.calculator.controllers.MainController"
+      spacing="15"
+      style="-fx-padding: 20;">
+
+    <!-- Заголовок -->
+    <Label text="📡 ТНС - РАСЧЕТ БАЗОВЫХ СТАНЦИЙ"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0066cc;"/>
+
+    <Separator/>
+
+    <!-- Секция 1: Выбор зоны обслуживания -->
+    <VBox spacing="10">
+        <Label text="1. ВЫБОР ЗОНЫ ОБСЛУЖИВАНИЯ"
+               style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+        <HBox spacing="20">
+            <VBox spacing="5">
+                <Label text="Тип ввода:"/>
+                <RadioButton fx:id="useDistrictRadio" text="Выбрать район СПб"/>
+                <RadioButton fx:id="useAreaRadio" text="Указать площадь"/>
+                <RadioButton fx:id="useRadiusRadio" text="Указать радиус"/>
+            </VBox>
+
+            <VBox spacing="10">
+                <!-- Район -->
+                <HBox spacing="10">
+                    <Label text="Район:"/>
+                    <ComboBox fx:id="districtComboBox" prefWidth="250"/>
+                </HBox>
+
+                <!-- Площадь -->
+                <VBox fx:id="areaInputBox" spacing="5" visible="false">
+                    <HBox spacing="10">
+                        <Label text="Площадь:"/>
+                        <TextField fx:id="customAreaField" prefWidth="120"/>
+                        <Label text="км²"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Радиус -->
+                <VBox fx:id="radiusInputBox" spacing="5" visible="false">
+                    <HBox spacing="10">
+                        <Label text="Радиус:"/>
+                        <TextField fx:id="radiusField" prefWidth="120"/>
+                        <Label text="км"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Плотность застройки -->
+                <HBox spacing="10">
+                    <Label text="Плотность застройки:"/>
+                    <ComboBox fx:id="densityComboBox" prefWidth="150"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Секция 2: Выбор оборудования -->
+    <VBox spacing="10">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="2. ВЫБОР ОБОРУДОВАНИЯ"
+                   style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <Button text="ℹ️ Справка" onAction="#showEquipmentInfo"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Label text="Тип базовой станции:"/>
+            <ComboBox fx:id="equipmentComboBox" prefWidth="350"/>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Секция 3: Кнопки управления -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="🚀 РАССЧИТАТЬ"
+                onAction="#calculate"
+                style="-fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white;"
+                prefWidth="150"/>
+        <Button text="🧹 ОЧИСТИТЬ"
+                onAction="#clearFields"
+                prefWidth="150"/>
+        <Button text="📤 ЭКСПОРТ РЕЗУЛЬТАТОВ"
+                onAction="#exportResults"
+                prefWidth="180"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Секция 4: Результаты -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="📊 РЕЗУЛЬТАТЫ РАСЧЕТА"
+               style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <TextArea fx:id="resultTextArea"
+                  editable="false"
+                  wrapText="true"
+                  VBox.vgrow="ALWAYS"
+                  style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+    </VBox>
+
+</VBox>

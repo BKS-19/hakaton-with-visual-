@@ -1,0 +1,45 @@
+#!/bin/bash
+
+echo "🚀 Запуск системы расчета БС"
+echo "============================"
+
+# Автоматически настраиваем JAVA_HOME
+if [ -z "$JAVA_HOME" ]; then
+    JAVA_PATH=$(/usr/libexec/java_home -v 21 2>/dev/null)
+    if [ -n "$JAVA_PATH" ]; then
+        export JAVA_HOME="$JAVA_PATH"
+        export PATH="$JAVA_HOME/bin:$PATH"
+        echo "✅ JAVA_HOME установлен автоматически: $JAVA_HOME"
+    else
+        echo "❌ JDK 21 не найден"
+        echo "Установите: brew install openjdk@21"
+        exit 1
+    fi
+fi
+
+# Проверка версии Java
+JAVA_VERSION=$(java -version 2>&1 | head -n 1 | awk -F '"' '{print $2}' | cut -d. -f1)
+if [ "$JAVA_VERSION" -lt 21 ]; then
+    echo "❌ Требуется JDK 21 или выше (сейчас: $JAVA_VERSION)"
+    echo "Установите: brew install openjdk@21"
+    exit 1
+fi
+
+echo "✅ Используется Java: $(java -version 2>&1 | head -n 1)"
+
+# Сборка
+echo "🔨 Сборка проекта..."
+mvn clean compile
+
+if [ $? -ne 0 ]; then
+    echo "❌ Ошибка компиляции"
+    exit 1
+fi
+
+echo "✅ Сборка успешна"
+
+# Запуск
+echo "▶️  Запуск приложения..."
+echo "============================"
+
+mvn javafx:run
